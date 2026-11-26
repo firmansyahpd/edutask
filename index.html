@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EduTask — Pengumpulan Tugas</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <main id="authScreen" class="auth-screen hidden">
+    <div class="auth-brand"><span class="brand-mark">▣</span> EduTask <small>Learning & Assignment Workspace</small></div>
+    <section class="auth-card">
+      <div class="auth-icon">✦</div>
+      <h1 id="authTitle">Selamat datang kembali</h1>
+      <p class="muted" id="authHint">Masuk untuk mengelola dan mengumpulkan tugas.</p>
+      <form id="authForm">
+        <label id="nameWrap" class="hidden">Nama lengkap<input id="registerName" type="text" autocomplete="name" minlength="2" maxlength="80"></label>
+        <label>Email<input id="email" type="email" placeholder="nama@email.com" autocomplete="email" required></label>
+        <label>Password<input id="password" type="password" placeholder="Minimal 10 karakter" autocomplete="current-password" required></label>
+        <button id="authSubmit" class="primary full" type="submit">Masuk</button>
+      </form>
+      <p class="center auth-switch"><span id="authToggleLabel">Belum punya akun?</span> <button id="authToggle" class="text-button" type="button">Daftar sebagai peserta</button></p>
+      <p class="hint-box">Akun admin dibuat otomatis saat server pertama kali dijalankan. Pendaftaran mandiri hanya untuk peserta.</p>
+    </section>
+    <p class="auth-foot">© 2026 EduTask • Dashboard pembelajaran</p>
+  </main>
+  <div id="appScreen" class="app-shell hidden">
+    <aside class="sidebar">
+      <a class="brand" href="#dashboard"><span class="brand-mark">▣</span> EduTask</a>
+      <div class="side-label">WORKSPACE</div>
+      <nav aria-label="Navigasi">
+        <button class="nav-item active" data-tab="dashboard">⌂ <span>Dashboard</span></button>
+        <button class="nav-item" data-tab="tugas">▤ <span>Daftar Tugas</span></button>
+        <button class="nav-item" data-tab="kalender">▦ <span>Kalender</span></button>
+        <button class="nav-item" data-tab="feedback">◉ <span>Feedback</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-art">✦ <span>☁</span> ▧</div>
+        <strong>Belajar lebih terarah</strong>
+        <p>Pantau deadline dan progres pengumpulan tugasmu di satu tempat.</p>
+      </div>
+    </aside>
+    <nav class="mobile-nav" aria-label="Navigasi HP">
+      <button class="mobile-nav-item active" data-tab="dashboard">⌂<span>Beranda</span></button>
+      <button class="mobile-nav-item" data-tab="tugas">▤<span>Tugas</span></button>
+      <button class="mobile-nav-item" data-tab="kalender">▦<span>Kalender</span></button>
+      <button class="mobile-nav-item" data-tab="feedback">◉<span>Feedback</span></button>
+    </nav>
+    <div class="workspace">
+      <header class="topbar">
+        <div class="search-wrap">⌕ <input id="search" type="search" placeholder="Cari tugas atau kategori..."></div>
+        <div class="account"><div class="avatar" id="avatar">U</div><div><strong id="topName">Pengguna</strong><small id="topRole">Peserta</small></div><button id="logout" class="ghost" type="button" title="Keluar">Keluar</button></div>
+      </header>
+      <div class="content">
+        <section class="main-column">
+          <div class="breadcrumbs">⌂ &nbsp; / &nbsp; Workspace &nbsp; / &nbsp; <span id="breadcrumb">Dashboard</span></div>
+          <div class="page-heading"><div><h1 id="pageTitle">Pengumpulan Tugas</h1><p id="pageSubtitle">Kelola dan kumpulkan tugasmu di satu tempat.</p></div><button id="createTaskBtn" class="primary hidden">＋ Buat Tugas</button></div>
+          <div class="stats-grid">
+            <div class="stat-card"><span class="stat-icon blue">▤</span><div><small>Tugas Aktif</small><strong id="activeCount">0</strong><span>tugas</span></div></div>
+            <div class="stat-card"><span class="stat-icon green">✓</span><div><small>Sudah Dikumpulkan</small><strong id="submittedCount">0</strong><span>tugas</span></div></div>
+            <div class="stat-card"><span class="stat-icon amber">◷</span><div><small>Perlu Review / Revisi</small><strong id="reviewCount">0</strong><span>tugas</span></div></div>
+            <div class="stat-card"><span class="stat-icon violet">▦</span><div><small>Deadline 7 Hari</small><strong id="weekCount">0</strong><span>tugas</span></div></div>
+          </div>
+          <section id="uploadPanel" class="upload-panel"><div class="upload-overview"><div class="big-icon">☁</div><div><h2>Upload Tugas</h2><p>Pilih tugas dari daftar, lalu unggah file sesuai ketentuan. Maksimal 25 MB per file.</p></div></div><div class="upload-zone"><div class="cloud">⇧</div><strong>Siap mengumpulkan tugas?</strong><span>Gunakan tombol “Kumpulkan” pada tugas yang dipilih.</span><small>PDF, DOCX, XLSX, PPTX, ZIP, gambar, dan TXT</small></div></section>
+          <section class="tasks-section"><div class="section-title"><h2 id="listHeading">Daftar Tugas</h2><select id="sort"><option value="nearest">Deadline Terdekat</option><option value="latest">Deadline Terjauh</option><option value="title">Judul A–Z</option></select></div>
+          <div class="filters" id="filters"><button class="chip selected" data-filter="all">Semua</button><button class="chip" data-filter="pending">Belum Submit</button><button class="chip" data-filter="submitted">Terkumpul</button><button class="chip" data-filter="revision">Direvisi</button></div>
+          <div id="taskList" class="task-list"></div></section>
+        </section>
+        <aside class="right-column"><section class="widget"><div class="widget-head"><h2>◷ &nbsp; Deadline Mendatang</h2></div><div id="deadlineList"></div></section><section class="widget"><div class="widget-head"><h2>▦ &nbsp; Kalender</h2><span id="monthLabel"></span></div><div id="calendar" class="calendar"></div></section><section class="widget"><div class="widget-head"><h2>✧ &nbsp; Aktivitas</h2></div><div id="activityList"></div></section></aside>
+      </div>
+    </div>
+  </div>
+  <dialog id="modal"><div class="modal-head"><h2 id="modalTitle">Detail</h2><button type="button" class="icon-button" id="modalClose" aria-label="Tutup">×</button></div><div id="modalBody"></div></dialog>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
